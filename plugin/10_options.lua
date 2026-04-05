@@ -23,7 +23,10 @@
 vim.g.mapleader = ' ' -- Use `<Space>` as <Leader> key
 
 vim.o.mouse       = 'a'            -- Enable mouse
-vim.o.mousescroll = 'ver:25,hor:6' -- Customize mouse scroll
+
+vim.o.clipboard   = 'unnamedplus' -- Use system clipboard
+
+-- vim.o.mousescroll = 'ver:25,hor:6' -- Customize mouse scroll
 vim.o.switchbuf   = 'usetab'       -- Use already opened buffers when switching
 vim.o.undofile    = true           -- Enable persistent undo
 
@@ -57,8 +60,8 @@ vim.o.wrap           = false      -- Don't visually wrap lines (toggle with \w)
 vim.o.cursorlineopt  = 'screenline,number' -- Show cursor line per screen line
 
 -- Special UI symbols. More is set via 'mini.basics' later.
-vim.o.fillchars = 'eob: ,fold:╌'
-vim.o.listchars = 'extends:…,nbsp:␣,precedes:…,tab:> '
+vim.opt.fillchars = 'eob: ,fold: ,foldopen:,foldsep: ,foldclose:,diff: '
+vim.opt.listchars = 'extends:…,nbsp:␣,precedes:…,tab:» ,trail:·,nbsp:␣'
 
 -- Folds (see `:h fold-commands`, `:h zM`, `:h zR`, `:h zA`, `:h zj`)
 vim.o.foldlevel   = 10       -- Fold nothing by default; set to 0 or 1 to fold
@@ -88,9 +91,30 @@ vim.o.iskeyword = '@,48-57,_,192-255,-' -- Treat dash as `word` textobject part
 vim.o.formatlistpat = [[^\s*[0-9\-\+\*]\+[\.\)]*\s\+]]
 
 -- Built-in completion
-vim.o.complete        = '.,w,b,kspell'                  -- Use less sources
-vim.o.completeopt     = 'menuone,noselect,fuzzy,nosort' -- Use custom behavior
-vim.o.completetimeout = 100                             -- Limit sources delay
+-- vim.o.complete        = '.,w,b,kspell'                  -- Use less sources
+-- vim.o.completeopt     = 'menuone,noselect,fuzzy,nosort' -- Use custom behavior
+-- vim.o.completetimeout = 100                             -- Limit sources delay
+
+-- Legacy config ===============================================================
+
+-- Keep signcolumn on by default
+vim.o.signcolumn = 'yes'
+
+-- Spell checking
+vim.o.spell = false
+vim.o.spelllang = 'es,en_us'
+vim.o.spellsuggest = 'fast,5'
+
+vim.o.relativenumber = true
+
+-- vim.opt.fillchars = 'eob: ,fold: ,foldopen:,foldsep: ,foldclose:,diff: '
+-- vim.opt.listchars = 'extends:…,nbsp:␣,precedes:…,tab:» ,trail:·,nbsp:␣'
+--
+vim.opt.foldcolumn = '0'
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldnestmax = 4
+
 
 -- Autocommands ===============================================================
 
@@ -107,11 +131,20 @@ Config.new_autocmd('FileType', nil, f, "Proper 'formatoptions'")
 -- a more conservative display while still being useful.
 -- See `:h vim.diagnostic` and `:h vim.diagnostic.config()`.
 local diagnostic_opts = {
+  severity_sort = true,
+  float = { border = 'rounded', source = 'if_many' },
+  underline = { severity = { min = vim.diagnostic.severity.WARN } },
   -- Show signs on top of any other sign, but only for warnings and errors
-  signs = { priority = 9999, severity = { min = 'WARN', max = 'ERROR' } },
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '󰅚 ',
+      [vim.diagnostic.severity.WARN] = '󰀪 ',
+      [vim.diagnostic.severity.INFO] = '󰋽 ',
+      [vim.diagnostic.severity.HINT] = '󰌶 ',
+    },
+  },
 
   -- Show all diagnostics as underline (for their messages type `<Leader>ld`)
-  underline = { severity = { min = 'HINT', max = 'ERROR' } },
 
   -- Show more details immediately for errors on the current line
   virtual_lines = false,
@@ -119,11 +152,53 @@ local diagnostic_opts = {
     current_line = true,
     severity = { min = 'ERROR', max = 'ERROR' },
   },
+  jump = { float = true },
 
   -- Don't update diagnostics when typing
   update_in_insert = false,
+
 }
 
 -- Use `later()` to avoid sourcing `vim.diagnostic` on startup
 Config.later(function() vim.diagnostic.config(diagnostic_opts) end)
 -- stylua: ignore end
+--
+
+-- Legacy autocommands ===============================================================
+local close_with_q = {
+	"checkhealth",
+	"fugitive*",
+	"flow-*",
+	"kulala*",
+	"rest_nvim_result*",
+	"*rest-nvim.log*",
+	"dap.log",
+	"git",
+	"help",
+	"lspinfo",
+	"netrw",
+	"notify",
+	"qf",
+	"query",
+	"dap-view",
+	"dap-view-term",
+	"dap-repl",
+}
+
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	desc = "Make q close help, man, quickfix, dap floats",
+	callback = function(event)
+		if vim.tbl_contains({ "help", "nofile", "quickfix", "rest-nvim.log" }, vim.bo[event.buf].buftype) then
+			vim.keymap.set("n", "q", "<Cmd>close<CR>", {
+				desc = "Close window",
+				buffer = event.buf,
+				silent = true,
+				nowait = true,
+			})
+		end
+	end,
+})
+
+Config.new_autocmd("FileType", close_with_q, function()
+	vim.keymap.set("n", "q", vim.cmd.close, { desc = "close the current buffer", buffer = true })
+end, "Close with 'q' in some filetypes")
