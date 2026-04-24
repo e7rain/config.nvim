@@ -46,12 +46,8 @@ local new_scratch_buffer = function()
   vim.api.nvim_win_set_buf(0, vim.api.nvim_create_buf(true, true))
 end
 
-nmap_leader('ba', '<Cmd>b#<CR>',                                 'Alternate')
-nmap_leader('bd', '<Cmd>lua MiniBufremove.delete()<CR>',         'Delete')
-nmap_leader('bD', '<Cmd>lua MiniBufremove.delete(0, true)<CR>',  'Delete!')
-nmap_leader('bs', new_scratch_buffer,                            'Scratch')
-nmap_leader('bw', '<Cmd>lua MiniBufremove.wipeout()<CR>',        'Wipeout')
-nmap_leader('bW', '<Cmd>lua MiniBufremove.wipeout(0, true)<CR>', 'Wipeout!')
+nmap_leader('c', '<Cmd>lua MiniBufremove.delete()<CR>',         'Delete buffer')
+nmap_leader('bD', '<Cmd>lua MiniBufremove.delete(0, true)<CR>',  'Delete buffer!')
 
 -- e is for 'Explore' and 'Edit'. Common usage:
 -- - `<Leader>ed` - open explorer at current working directory
@@ -219,13 +215,13 @@ nmap_leader('tt', '<Cmd>vertical term<CR>',   'Terminal (vertical)')
 -- Legacy config mappings ============================================================
 
 nmap("<Esc>", "<cmd>nohlsearch<CR>")
-nmap_leader("q", "<cmd>q!<cr>", "Quit window")
+-- nmap_leader("q", "<cmd>q!<cr>", "Quit window")
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- Code Companion mappings ============================================================
 
 nmap_leader("a", "<cmd>CodeCompanionChat Toggle<cr>", "Codecompanion chat")
-nmap("<C-a>", "<cmd>CodeCompanionActions<cr>", "Codecompanion actions")
+nmap_leader("A", "<cmd>CodeCompanionActions<cr>", "Codecompanion actions")
 
 -- Codediff
 
@@ -234,11 +230,11 @@ nmap("dv", "<cmd>CodeDiff<cr>", "Diff toggle")
 -- Flash
 
 -- vim.keymap.set({ "n", "x", "o" }, "s", "<Cmd>lua require('flash').jump()<CR>", { desc = "Flash" })
-vim.keymap.set({ "n", "x", "o" }, "s", "<Cmd>lua require('flash').treesitter()<CR>", { desc = "Flash treesitter" })
+-- vim.keymap.set({ "x", "o" }, "s", "<Cmd>lua require('flash').treesitter()<CR>", { desc = "Flash treesitter" })
 
-vim.keymap.set({ "c" }, "<c-s>", function()
-	require("flash").toggle()
-end, { desc = "Flash" })
+-- vim.keymap.set({ "c" }, "<c-s>", function()
+-- 	require("flash").toggle()
+-- end, { desc = "Flash" })
 
 -- Kulala
 
@@ -260,7 +256,7 @@ vim.keymap.set("n", "<c-j>", "<Cmd>lua require('smart-splits').move_cursor_down(
 vim.keymap.set("n", "<c-k>", "<Cmd>lua require('smart-splits').move_cursor_up()<CR>", { desc = "move up window" })
 vim.keymap.set("n", "<c-l>", "<Cmd>lua require('smart-splits').move_cursor_right()<CR>", { desc = "move right window" })
 
-nmap_leader("xx", "<cmd>Trouble diagnostics toggle filter.buf=0 focus=true<cr>", "Trouble diagnostics")
+nmap_leader("x", "<cmd>Trouble diagnostics toggle filter.buf=0 focus=true<cr>", "Trouble diagnostics")
 
 -- Snack mappings
 vim.keymap.set(
@@ -295,5 +291,5 @@ nmap_leader("tP", "<Cmd>lua require('neotest').output_panel.toggle()<CR>"       
 nmap(       "[t", "<Cmd>lua require('neotest').jump.prev()<CR>"                  , "Jump prev test")
 nmap(       "]t", "<Cmd>lua require('neotest').jump.next()<CR>"                  , "Jump next test")
 
-nmap_leader('Q', vim.diagnostic.setloclist, 'Open diagnostic [Q]uickfix list')
+nmap_leader('q', vim.diagnostic.setloclist, 'Open diagnostic [Q]uickfix list')
 -- stylua: ignore end

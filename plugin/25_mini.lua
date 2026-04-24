@@ -96,7 +96,13 @@ end)
 -- See also:
 -- - `:h MiniNotify.config` for some of common configuration examples.
 now(function()
-	require("mini.notify").setup()
+	require("mini.notify").setup({
+		force = {
+			read = true,
+			write = true,
+			delete = true,
+		},
+	})
 end)
 
 -- Session management. A thin wrapper around `:h mksession` that consistently
@@ -105,7 +111,7 @@ end)
 -- - `<Leader>sr` - read previously started session
 -- - `<Leader>sd` - delete previously started session
 now(function()
-	require("mini.sessions").setup()
+	require("mini.sessions").setup({})
 end)
 
 -- Start screen. This is what is shown when you open Neovim like `nvim`.
@@ -155,9 +161,9 @@ end)
 
 -- Tabline. Sets `:h 'tabline'` to show all listed buffers in a line at the top.
 -- Buffers are ordered as they were created. Navigate with `[b` and `]b`.
-now(function()
-	require("mini.tabline").setup()
-end)
+-- now(function()
+-- 	require("mini.tabline").setup()
+-- end)
 
 -- Step one or two ============================================================
 -- Load now if Neovim is started like `nvim -- path/to/file`, otherwise - later.
@@ -389,7 +395,7 @@ later(function()
 			-- For more complicated textobjects that require structural awareness,
 			-- use tree-sitter. This example makes `aF`/`iF` mean around/inside function
 			-- definition (not call). See `:h MiniAi.gen_spec.treesitter()` for details.
-			F = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
+			f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
 		},
 
 		-- 'mini.ai' by default mostly mimics built-in search behavior: first try
@@ -423,7 +429,9 @@ end)
 -- It is not enabled by default because its effects are a matter of taste.
 -- Also scroll and resize have some unwanted side effects (see `:h mini.animate`).
 -- Uncomment next line (use `gcc`) to enable.
--- later(function() require('mini.animate').setup() end)
+-- later(function()
+-- 	require("mini.animate").setup()
+-- end)
 
 -- Go forward/backward with square brackets. Implements consistent sets of mappings
 -- for selected targets (like buffers, diagnostic, quickfix list entries, etc.).
@@ -578,7 +586,9 @@ end)
 -- - `:h MiniGit-examples` - examples of common setups
 -- - `:h :Git` - more details about `:Git` user command
 -- - `:h MiniGit.show_at_cursor()` - what information at cursor is shown
--- later(function() require('mini.git').setup() end)
+-- later(function()
+-- 	require("mini.git").setup()
+-- end)
 
 -- Highlight patterns in text. Like `TODO`/`NOTE` or color hex codes.
 -- Example usage:
@@ -623,9 +633,9 @@ end)
 -- highlight all target matches. Example usage:
 -- - `fxff` - move *f*orward onto next character "x", then next, and next again
 -- - `dt)` - *d*elete *t*ill next closing parenthesis (`)`)
--- later(function()
--- 	require("mini.jump").setup()
--- end)
+later(function()
+	require("mini.jump").setup()
+end)
 
 -- Jump within visible lines to pre-defined spots via iterative label filtering.
 -- Spots are computed by a configurable spotter function. Example usage:
@@ -652,17 +662,17 @@ end)
 -- - `:h MiniKeymap-examples` - examples of common setups
 -- - `:h MiniKeymap.map_multistep()` - map multi-step action
 -- - `:h MiniKeymap.map_combo()` - map combo
-later(function()
-	require("mini.keymap").setup()
-	-- Navigate 'mini.completion' menu with `<Tab>` /  `<S-Tab>`
-	MiniKeymap.map_multistep("i", "<Tab>", { "pmenu_next" })
-	MiniKeymap.map_multistep("i", "<S-Tab>", { "pmenu_prev" })
-	-- On `<CR>` try to accept current completion item, fall back to accounting
-	-- for pairs from 'mini.pairs'
-	MiniKeymap.map_multistep("i", "<CR>", { "pmenu_accept", "minipairs_cr" })
-	-- On `<BS>` just try to account for pairs from 'mini.pairs'
-	MiniKeymap.map_multistep("i", "<BS>", { "minipairs_bs" })
-end)
+-- later(function()
+-- 	require("mini.keymap").setup()
+-- 	-- Navigate 'mini.completion' menu with `<Tab>` /  `<S-Tab>`
+-- 	MiniKeymap.map_multistep("i", "<Tab>", { "pmenu_next" })
+-- 	MiniKeymap.map_multistep("i", "<S-Tab>", { "pmenu_prev" })
+-- 	-- On `<CR>` try to accept current completion item, fall back to accounting
+-- 	-- for pairs from 'mini.pairs'
+-- 	MiniKeymap.map_multistep("i", "<CR>", { "pmenu_accept", "minipairs_cr" })
+-- 	-- On `<BS>` just try to account for pairs from 'mini.pairs'
+-- 	MiniKeymap.map_multistep("i", "<BS>", { "minipairs_bs" })
+-- end)
 
 -- Window with text overview. It is displayed on the right hand side. Can be used
 -- for quick overview and navigation. Hidden by default. Example usage:
@@ -783,9 +793,9 @@ end)
 --   one of `<Leader>f` mappings defined in 'plugin/20_keymaps.lua'
 later(function()
 	require("mini.pick").setup({
-		mappings = {
-			choose_marked = "<c-o>",
-		},
+		-- mappings = {
+		-- 	choose_marked = "<c-o>",
+		-- },
 	})
 
 	vim.ui.select = MiniPick.ui_select
@@ -897,17 +907,29 @@ end)
 -- - `:h MiniSurround-builtin-surroundings` - list of all supported surroundings
 -- - `:h MiniSurround-surrounding-specification` - examples of custom surroundings
 -- - `:h MiniSurround-vim-surround-config` - alternative set of action mappings
--- later(function()
--- 	require("mini.surround").setup({
--- 		add = ";;",
--- 		delete = ";d",
--- 		find = ";f",
--- 		find_left = ";F",
--- 		highlight = ";h",
--- 		replace = ";r",
--- 		update_n_lines = ";n",
--- 	})
--- end)
+later(function()
+	require("mini.surround").setup({
+		mappings = {
+			add = "ys",
+			delete = "ds",
+			find = "",
+			find_left = "",
+			highlight = "",
+			replace = "cs",
+			-- Add this only if you don't want to use extended mappings
+			suffix_last = "",
+			suffix_next = "",
+		},
+		search_method = "cover_or_next",
+	})
+
+	-- Surround
+	vim.keymap.del("x", "ys")
+	vim.keymap.set("x", "S", [[:<C-u>lua MiniSurround.add('visual')<CR>]], { silent = true })
+
+	-- Make special mapping for "add surrounding for line"
+	vim.keymap.set("n", "yss", "ys_", { remap = true })
+end)
 
 -- Highlight and remove trailspace. Temporarily stops highlighting in Insert mode
 -- to reduce noise when typing. Example usage:

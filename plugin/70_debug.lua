@@ -1,30 +1,28 @@
 Config.later(function()
 	vim.pack.add({
-		{ src = "https://www.github.com/theHamsta/nvim-dap-virtual-text" },
 		{ src = "https://www.github.com/leoluz/nvim-dap-go" },
-		{ src = "https://www.github.com/igorlfs/nvim-dap-view" },
 		{ src = "https://www.github.com/mfussenegger/nvim-dap" },
+		{ src = "https://www.github.com/igorlfs/nvim-dap-view", version = vim.version.range("1.*") },
 	})
 
-	require("nvim-dap-virtual-text").setup({})
 	require("dap-go").setup({})
 	require("dap-view").setup({
-		switchbuf = "useopen",
-		auto_toggle = true,
+		switchbuf = "useopen,newtab",
 		winbar = {
-			default_section = "scopes",
-		},
-
-		windows = {
-			terminal = {
-				hide = { "pwa-node" },
+			show = true,
+			controls = {
+				enabled = true,
 			},
 		},
+		virtual_text = {
+			enabled = true,
+		},
+		auto_toggle = true,
 	})
 
-	vim.fn.sign_define("DapStopped", { text = "", texthl = "Error" })
-	vim.fn.sign_define("DapBreakpoint", { text = "󰯰", texthl = "Info" })
-	vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "DapBreakpointCondition" })
+	vim.fn.sign_define("DapStopped", { text = "󱜯", texthl = "Error" })
+	vim.fn.sign_define("DapBreakpoint", { text = "󰓹", texthl = "Info" })
+	vim.fn.sign_define("DapBreakpointRejected", { text = "󱈠", texthl = "DapBreakpointCondition" })
 	vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DapBreakpointCondition" })
 	vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DapLogPoint" })
 

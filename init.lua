@@ -126,9 +126,16 @@ Config.on_packchanged = function(plugin_name, kinds, callback, desc)
 		if not ev.data.active then
 			vim.cmd.packadd(plugin_name)
 		end
-		callback()
+		callback(ev)
 	end
 	Config.new_autocmd("PackChanged", "*", f, desc)
+end
+
+Config.gh = function(x)
+	return "https://github.com/" .. x
+end
+Config.cb = function(x)
+	return "https://codeberg.org/" .. x
 end
 
 -- Fix http filetype

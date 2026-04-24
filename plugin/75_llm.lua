@@ -39,10 +39,8 @@ now(function()
 
 	-- Code Companion and dependencies
 	add({
-		{ src = "https://github.com/saghen/blink.cmp" },
+		{ src = "https://www.github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 		{ src = "https://github.com/j-hui/fidget.nvim" },
-		{ src = "https://www.github.com/nvim-lua/plenary.nvim" },
-		{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 		{
 			src = "https://www.github.com/olimorris/codecompanion.nvim",
 			version = vim.version.range("^19.0.0"),

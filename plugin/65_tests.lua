@@ -1,9 +1,6 @@
 Config.later(function()
 	vim.pack.add({
-		{ src = "https://www.github.com/nvim-neotest/nvim-nio" },
-		{ src = "https://www.github.com/nvim-lua/plenary.nvim" },
 		{ src = "https://www.github.com/antoinemadec/FixCursorHold.nvim" },
-		{ src = "https://www.github.com/nvim-treesitter/nvim-treesitter" },
 		{ src = "https://www.github.com/nvim-neotest/neotest" },
 		{ src = "https://www.github.com/nvim-neotest/neotest-jest" },
 		{ src = "https://www.github.com/nsidorenco/neotest-vstest" },
