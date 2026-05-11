@@ -52,18 +52,37 @@ now(function()
 		mcp = require("custom.codecompanion.mcps"),
 		interactions = {
 			chat = {
+				adapter = {
+					name = "deepseek",
+					model = "deepseek-v4-flash",
+				},
 				opts = {
 					completion_provider = "blink",
 				},
 			},
 		},
 		display = {
+			action_palette = {
+				provider = "mini_pick",
+				opts = {
+					show_preset_actions = false,
+					show_preset_prompts = false,
+					title = "Prompts",
+				},
+			},
 			chat = {
 				intro_message = "",
 			},
 		},
-		strategies = require("custom.codecompanion.strategies"),
-		prompt_library = require("custom.codecompanion.prompt_library"),
+		-- strategies = require("custom.codecompanion.strategies"),
+		prompt_library = {
+			markdown = {
+				dirs = {
+					vim.fn.getcwd() .. "/.prompts",
+					"~/Workspace/prompts",
+				},
+			},
+		},
 		opts = {
 			language = "Español",
 		},

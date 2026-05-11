@@ -1,29 +1,40 @@
 local add = vim.pack.add
-local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
+local now, now_if_args, later, on_filetype, on_packchanged, gh =
+	Config.now, Config.now_if_args, Config.later, Config.on_filetype, Config.on_packchanged, Config.gh
 
-Config.on_filetype("lua", function()
-	add({ { src = "https://www.github.com/folke/lazydev.nvim" } })
+on_filetype("lua", function()
+	add({ { src = gh("folke/lazydev.nvim") } })
 
 	require("lazydev").setup({
 		library = {
-			-- Load luvit types when the `vim.uv` word is found
 			{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
 		},
 	})
 end)
 
 later(function()
+	add({
+		{ src = gh("rachartier/tiny-inline-diagnostic.nvim") },
+	})
+
+	require("tiny-inline-diagnostic").setup({
+		preset = "ghost",
+	})
+	vim.diagnostic.config({ virtual_text = false }) -- Disable Neovim's default virtual text diagnostics
+end)
+
+later(function()
 	-- stylua ignore start
 	add({
-		{ src = "https://www.github.com/folke/lazydev.nvim" },
-		{ src = "https://www.github.com/mgalliou/blink-cmp-tmux" },
-		{ src = "https://www.github.com/rafamadriz/friendly-snippets" },
-		{ src = "https://www.github.com/L3MON4D3/LuaSnip", version = vim.version.range("v2.*") },
-		{ src = "https://www.github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
+		{ src = gh("folke/lazydev.nvim") },
+		{ src = gh("mgalliou/blink-cmp-tmux") },
+		{ src = gh("rafamadriz/friendly-snippets") },
+		{ src = gh("L3MON4D3/LuaSnip"), version = vim.version.range("v2.*") },
+		{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
 	})
 	-- stylua ignore end
 
-	Config.on_packchanged("luasnip", { "update", "install" }, function(ev)
+	on_packchanged("luasnip", { "update", "install" }, function(ev)
 		vim.notify("Building LuaSnip", vim.log.levels.INFO)
 		local obj = vim.system({ "make", "install_jsregexp" }, { cwd = ev.data.path }):wait()
 		if obj.code == 0 then
@@ -33,7 +44,7 @@ later(function()
 		end
 	end, "Update LuaSnip")
 
-	Config.on_packchanged("blink.cmp", { "update", "install" }, function(ev)
+	on_packchanged("blink.cmp", { "update", "install" }, function(ev)
 		vim.notify("Building blink.cmp", vim.log.levels.INFO)
 		local obj = vim.system({ "cargo", "build", "--release" }, { cwd = ev.data.path }):wait()
 		if obj.code == 0 then
@@ -73,7 +84,9 @@ later(function()
 			-- <c-k>: Toggle signature help
 			--
 			-- See :h blink-cmp-config-keymap for defining your own keymap
-			preset = "default",
+			preset = "super-tab",
+
+			["<c-y>"] = { "select_and_accept", "fallback" },
 
 			-- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
 			--    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -88,7 +101,7 @@ later(function()
 		completion = {
 			-- By default, you may press `<c-space>` to show the documentation.
 			-- Optionally, set `auto_show = true` to show the documentation after a delay.
-			documentation = { auto_show = false, auto_show_delay_ms = 500 },
+			documentation = { auto_show = true, auto_show_delay_ms = 500 },
 			menu = {
 				draw = {
 					components = {
@@ -177,13 +190,13 @@ end)
 -- Add it now if file (and not 'mini.starter') is shown after startup.
 now_if_args(function()
 	add({
-		{ src = "https://github.com/j-hui/fidget.nvim" },
-		{ src = "https://github.com/b0o/SchemaStore.nvim" },
-		{ src = "https://github.com/yioneko/nvim-vtsls" },
-		{ src = "https://github.com/seblyng/roslyn.nvim" },
-		{ src = "https://github.com/mason-org/mason.nvim" },
-		{ src = "https://www.github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
-		{ src = "https://github.com/neovim/nvim-lspconfig" },
+		{ src = gh("j-hui/fidget.nvim") },
+		{ src = gh("b0o/SchemaStore.nvim") },
+		{ src = gh("yioneko/nvim-vtsls") },
+		{ src = gh("seblyng/roslyn.nvim") },
+		{ src = gh("mason-org/mason.nvim") },
+		{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
+		{ src = gh("neovim/nvim-lspconfig") },
 	})
 
 	require("fidget").setup({})
@@ -267,7 +280,8 @@ now_if_args(function()
 	-- 	end
 	-- end
 
-	vim.lsp.config("*", { capabilities = capabilities, on_init = on_init })
+	-- vim.lsp.config("*", { capabilities = capabilities, on_init = on_init })
+	vim.lsp.config("*", { capabilities = capabilities })
 
 	vim.lsp.enable({
 		"lua_ls",
@@ -298,7 +312,7 @@ end)
 -- The 'stevearc/conform.nvim' plugin is a good and maintained solution for easier
 -- formatting setup.
 later(function()
-	add({ "https://github.com/stevearc/conform.nvim" })
+	add({ gh("stevearc/conform.nvim") })
 
 	-- See also:
 	-- - `:h Conform`

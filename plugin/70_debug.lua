@@ -1,8 +1,10 @@
+local later, add, gh = Config.later, vim.pack.add, Config.gh
+
 Config.later(function()
 	vim.pack.add({
-		{ src = "https://www.github.com/leoluz/nvim-dap-go" },
-		{ src = "https://www.github.com/mfussenegger/nvim-dap" },
-		{ src = "https://www.github.com/igorlfs/nvim-dap-view", version = vim.version.range("1.*") },
+		{ src = gh("leoluz/nvim-dap-go") },
+		{ src = gh("mfussenegger/nvim-dap") },
+		{ src = gh("igorlfs/nvim-dap-view"), version = vim.version.range("1.*") },
 	})
 
 	require("dap-go").setup({})

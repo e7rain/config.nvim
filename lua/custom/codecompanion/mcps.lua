@@ -37,5 +37,14 @@ return {
 		["vtex-developer"] = {
 			cmd = { "npx", "-y", "@vtex/developer-mcp" },
 		},
+		["sequential-thinking"] = {
+			cmd = { "npx", "-y", "@modelcontextprotocol/server-sequential-thinking" },
+		},
+		["tavily-mcp"] = {
+			cmd = { "npx", "-y", "tavily-mcp@latest" },
+		},
 	},
+	-- opts = {
+	-- 	default_servers = { "sequential-thinking" },
+	-- },
 }

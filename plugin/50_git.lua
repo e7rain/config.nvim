@@ -1,15 +1,18 @@
+local add = vim.pack.add
+local later, gh = Config.now, Config.gh
+
 -- Fugitive
-Config.later(function()
-	vim.pack.add({
-		{ src = "https://www.github.com/tpope/vim-fugitive" },
+later(function()
+	add({
+		{ src = gh("tpope/vim-fugitive") },
 	})
 end)
 
 -- Code diffing and git integration plugins
-Config.later(function()
-	vim.pack.add({
-		{ src = "https://www.github.com/MunifTanjim/nui.nvim" },
-		{ src = "https://www.github.com/esmuellert/codediff.nvim" },
+later(function()
+	add({
+		{ src = gh("MunifTanjim/nui.nvim") },
+		{ src = gh("esmuellert/codediff.nvim") },
 	})
 
 	require("codediff").setup({})
@@ -17,9 +20,9 @@ end)
 
 -- Gitsigns
 
-Config.later(function()
+later(function()
 	vim.pack.add({
-		{ src = "https://www.github.com/lewis6991/gitsigns.nvim" },
+		{ src = gh("lewis6991/gitsigns.nvim") },
 	})
 
 	local gitsigns = require("gitsigns")

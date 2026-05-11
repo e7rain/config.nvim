@@ -10,14 +10,14 @@
 
 -- Make concise helpers for installing/adding plugins in two stages
 local add = vim.pack.add
-local now, later = Config.now, Config.later
+local now, later, gh = Config.now, Config.later, Config.gh
 
 later(function()
 	add({
-		{ src = "https://www.github.com/folke/todo-comments.nvim" },
-		{ src = "https://www.github.com/NMAC427/guess-indent.nvim" },
+		{ src = gh("folke/todo-comments.nvim") },
+		{ src = gh("NMAC427/guess-indent.nvim") },
 		{ -- Useful plugin to show you pending keybinds.
-			src = "https://www.github.com/folke/which-key.nvim",
+			src = gh("folke/which-key.nvim"),
 		},
 	})
 
@@ -81,7 +81,7 @@ end)
 
 later(function()
 	add({
-		{ src = "https://github.com/MagicDuck/grug-far.nvim" },
+		{ src = gh("MagicDuck/grug-far.nvim") },
 	})
 
 	require("grug-far").setup({})
@@ -89,7 +89,7 @@ end)
 
 now(function()
 	add({
-		{ src = "https://www.github.com/OXY2DEV/markview.nvim" },
+		{ src = gh("OXY2DEV/markview.nvim") },
 	})
 
 	require("markview").setup({
@@ -103,7 +103,7 @@ end)
 
 Config.on_event("BufReadPre", function()
 	add({
-		{ src = "https://www.github.com/catgoose/nvim-colorizer.lua" },
+		{ src = gh("catgoose/nvim-colorizer.lua") },
 	})
 
 	require("colorizer").setup({
@@ -121,7 +121,7 @@ end)
 
 later(function()
 	add({
-		{ src = "https://www.github.com/mrjones2014/smart-splits.nvim" },
+		{ src = gh("mrjones2014/smart-splits.nvim") },
 	})
 
 	require("smart-splits").setup({
@@ -152,5 +152,22 @@ later(function()
 		disable_multiplexer_nav_when_zoomed = true,
 		kitty_password = nil,
 		log_level = "info",
+	})
+end)
+
+later(function()
+	add({ gh("hat0uma/csvview.nvim") })
+	require("csvview").setup({
+		view = {
+			display_mode = "border",
+		},
+		keymaps = {
+			textobject_field_inner = { "iw", mode = { "o", "x" } },
+			textobject_field_outer = { "aw", mode = { "o", "x" } },
+			jump_next_field_end = { "l", mode = { "n", "v" } },
+			jump_prev_field_end = { "h", mode = { "n", "v" } },
+			jump_next_row = { "j", mode = { "n", "v" } },
+			jump_prev_row = { "k", mode = { "n", "v" } },
+		},
 	})
 end)

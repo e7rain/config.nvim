@@ -1,6 +1,5 @@
 return {
 	chat = {
-
 		completion_provider = "blink",
 		keymaps = {
 			close = false,
