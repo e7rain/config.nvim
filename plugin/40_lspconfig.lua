@@ -206,7 +206,11 @@ now_if_args(function()
 			"github:Crashdummyy/mason-registry",
 		},
 	})
-	require("roslyn").setup({})
+	require("roslyn").setup({
+		extensions = {
+			razor = { enabled = false },
+		},
+	})
 
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -293,13 +297,13 @@ now_if_args(function()
 		"eslint",
 		"clangd",
 		"pyrefly",
-		"tailwindcss",
-		"emmet-language-server",
+		-- "tailwindcss",
+		-- "emmet-language-server",
 		"graphql",
 		"html",
 		"cssls",
 		"roslyn",
-		"phpactor",
+		-- "phpactor",
 	})
 end)
 

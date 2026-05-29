@@ -1,13 +1,16 @@
-Config.later(function()
-	vim.pack.add({
-		{ src = "https://www.github.com/antoinemadec/FixCursorHold.nvim" },
-		{ src = "https://www.github.com/nvim-neotest/neotest" },
-		{ src = "https://www.github.com/nvim-neotest/neotest-jest" },
-		{ src = "https://www.github.com/nsidorenco/neotest-vstest" },
-		{ src = "https://www.github.com/fredrikaverpil/neotest-golang" },
+local gh, later, on_packchanged = Config.gh, Config.later, Config.on_packchanged
+local add = vim.pack.add
+
+later(function()
+	add({
+		{ src = gh("antoinemadec/FixCursorHold.nvim") },
+		{ src = gh("nvim-neotest/neotest") },
+		{ src = gh("nvim-neotest/neotest-jest") },
+		{ src = gh("nsidorenco/neotest-vstest") },
+		{ src = gh("fredrikaverpil/neotest-golang") },
 	})
 
-	Config.on_packchanged("neotest-golang", { "install" }, function()
+	on_packchanged("neotest-golang", { "install" }, function()
 		vim.system({ "go", "install", "gotest.tools/gotestsum@latest" }):wait()
 	end)
 
@@ -21,6 +24,7 @@ Config.later(function()
 			end,
 		},
 	}, neotest_ns)
+	---@diagnostic disable-next-line: missing-fields
 	require("neotest").setup({
 		floating = {
 			-- border = 'solid',

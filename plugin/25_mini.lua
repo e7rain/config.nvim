@@ -320,8 +320,8 @@ now_if_args(function()
 
 	Config.new_autocmd("User", "MiniFilesBufferCreate", function(args)
 		local buf_id = args.data.buf_id
-		map_split(buf_id, "<c-v>", "belowright vertical")
-		map_split(buf_id, "<c-s>", "belowright horizontal")
+		map_split(buf_id, "<c-s>", "belowright vertical")
+		map_split(buf_id, "<c-x>", "belowright horizontal")
 		vim.keymap.set("n", "<esc>", files.close, { buffer = buf_id, desc = "Close explorer" })
 		vim.keymap.set("i", "<C-h>", "<Left>", { buffer = buf_id })
 		vim.keymap.set("i", "<C-j>", "<Down>", { buffer = buf_id })
@@ -793,9 +793,15 @@ end)
 --   one of `<Leader>f` mappings defined in 'plugin/20_keymaps.lua'
 later(function()
 	require("mini.pick").setup({
-		-- mappings = {
-		-- 	choose_marked = "<c-o>",
-		-- },
+		mappings = {
+			choose = "<CR>",
+			choose_in_split = "<C-x>",
+			choose_in_tabpage = "<C-t>",
+			choose_in_vsplit = "<C-s>",
+			mark = "<C-Space>",
+			paste = "<C-r>",
+			refine = "<M-Space>",
+		},
 	})
 
 	vim.ui.select = MiniPick.ui_select

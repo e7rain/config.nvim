@@ -1,10 +1,10 @@
 local add = vim.pack.add
-local now = Config.now
+local now, gh = Config.now, Config.gh
 
 now(function()
 	-- GitHub Copilot
 	add({
-		{ src = "https://www.github.com/zbirenbaum/copilot.lua" },
+		{ src = gh("zbirenbaum/copilot.lua") },
 	})
 
 	require("copilot").setup({
@@ -39,10 +39,10 @@ now(function()
 
 	-- Code Companion and dependencies
 	add({
-		{ src = "https://www.github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
-		{ src = "https://github.com/j-hui/fidget.nvim" },
+		{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
+		{ src = gh("j-hui/fidget.nvim") },
 		{
-			src = "https://www.github.com/olimorris/codecompanion.nvim",
+			src = gh("olimorris/codecompanion.nvim"),
 			version = vim.version.range("^19.0.0"),
 		},
 	})
