@@ -5,7 +5,15 @@ local later, gh = Config.now, Config.gh
 later(function()
 	add({
 		{ src = gh("tpope/vim-fugitive") },
+		{ src = gh("barrettruth/diffs.nvim") },
 	})
+
+	vim.g.diffs = {
+		integrations = {
+			fugitive = true,
+			gitsigns = true,
+		},
+	}
 end)
 
 -- Code diffing and git integration plugins
@@ -15,7 +23,14 @@ later(function()
 		{ src = gh("esmuellert/codediff.nvim") },
 	})
 
-	require("codediff").setup({})
+	require("codediff").setup({
+		diff = {
+			cycle_next_hunk = false, -- Wrap around when navigating hunks (]c/[c): false to stop at first/last
+		},
+		explorer = {
+			initial_focus = "modified", -- Initial focus: "explorer", "original", or "modified"
+		},
+	})
 end)
 
 -- Gitsigns

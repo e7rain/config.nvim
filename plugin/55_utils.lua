@@ -1,34 +1,16 @@
+-- vim.filetype.add({
+-- 	extension = {
+-- 		["http"] = "http",
+-- 	},
+-- })
+--
 Config.later(function()
 	vim.pack.add({
 		{ src = "https://www.github.com/mistweaverco/kulala.nvim" },
 	})
 
 	require("kulala").setup({
-		disable_news_popup = true,
-		debug = 0,
-
-		lsp = {
-			-- enable/disable built-in LSP server
-			enable = false,
-
-			--enable/disable/customize  LSP keymaps
-			---@type boolean|table
-			keymaps = false, -- disabled by default, as Kulala relies on default Neovim LSP keymaps
-
-			-- enable/disable/customize HTTP formatter
-			formatter = {
-				sort = { -- enable/disable alphabetical sorting in request body
-					metadata = false,
-					variables = false,
-					commands = false,
-					json = false,
-				},
-			},
-
-			on_attach = nil, -- function called when Kulala LSP attaches to the buffer
-		},
 		ui = {
-			-- default_view = 'headers_body',
 			max_response_size = 256000,
 			win_opts = {
 				wo = {
@@ -41,24 +23,10 @@ Config.later(function()
 					done = "󰞑 ",
 					error = " ",
 				},
-
 				lualine = "🐼",
 				textHighlight = "WarningMsg",
 				lineHighlight = "Normal",
 			},
-		},
-		global_keymaps = false,
-		kulala_keymaps = {
-    -- stylua: ignore start
-      ['Show headers'] = { 'H', function() require('kulala.ui').show_headers() end, },
-      ['Show body'] = { 'B', function() require('kulala.ui').show_body() end, },
-      ['Show headers and body'] = { 'A', function() require('kulala.ui').show_headers_body() end, },
-      ['Show verbose'] = { 'L', function() require('kulala.ui').show_verbose() end, },
-      ['Show script output'] = { 'O', function() require('kulala.ui').show_script_output() end, },
-      ['Show stats'] = { 'S', function() require('kulala.ui').show_stats() end, },
-      ['Show report'] = { 'R', function() require('kulala.ui').show_report() end, },
-      ['Show filter'] = { 'F', function() require('kulala.ui').toggle_filter() end, },
-			-- stylua: ignore end
 		},
 	})
 end)
@@ -106,42 +74,8 @@ Config.now(function()
 				duration = { step = 5, total = 50 },
 				easing = "linear",
 			},
-			-- wh
-		},
-		bigfile = {
-			enabled = true,
-			notify = true, -- show notification when big file detected
-			size = 1.5 * 1024 * 1024, -- 1.5MB
-			line_length = 1000, -- average line length (useful for minified files)
-			-- Enable or disable features when big file detected
-			---@param ctx {buf: number, ft:string}
-			setup = function(ctx)
-				vim.api.nvim_create_autocmd({ "LspAttach" }, {
-					buffer = buf,
-					callback = function(args)
-						vim.schedule(function()
-							vim.lsp.buf_detach_client(buf, args.data.client_id)
-						end)
-					end,
-				})
-
-				if vim.fn.exists(":NoMatchParen") ~= 0 then
-					vim.cmd([[NoMatchParen]])
-				end
-				Snacks.util.wo(0, { foldmethod = "manual", statuscolumn = "", conceallevel = 0 })
-				vim.b.minianimate_disable = true
-				vim.schedule(function()
-					if vim.api.nvim_buf_is_valid(ctx.buf) then
-						vim.bo[ctx.buf].syntax = ctx.ft
-					end
-				end)
-			end,
 		},
 		lazygit = { enabled = true },
-		notifier = {
-			enabled = true,
-			timeout = 3000,
-		},
 		statuscolumn = {
 			enabled = true,
 			left = { "mark", "sign" }, -- priority of signs on the left (high to low)
