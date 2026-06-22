@@ -1,16 +1,21 @@
--- vim.filetype.add({
--- 	extension = {
--- 		["http"] = "http",
--- 	},
--- })
---
-Config.later(function()
-	vim.pack.add({
-		{ src = "https://www.github.com/mistweaverco/kulala.nvim" },
+vim.filetype.add({
+	extension = {
+		["http"] = "http",
+	},
+})
+
+local later, now, gh, on_filetype = Config.later, Config.now, Config.gh, Config.on_filetype
+local add = vim.pack.add
+
+on_filetype("http", function()
+	add({
+		{ src = gh("mistweaverco/kulala.nvim") },
 	})
 
 	require("kulala").setup({
 		ui = {
+			display_mode = "float",
+			winbar = false,
 			max_response_size = 256000,
 			win_opts = {
 				wo = {
@@ -28,12 +33,146 @@ Config.later(function()
 				lineHighlight = "Normal",
 			},
 		},
+		global_keymaps_prefix = "<leader>r",
+		global_keymaps = {
+			["Send request <cr>"] = false,
+		},
+		kulala_keymaps = {
+			["Previous tab"] = {
+				"<c-[>",
+				function()
+					require("kulala.ui").show_previous_tab()
+				end,
+				mode = { "n" },
+			},
+			["Next tab"] = {
+				"<c-]>",
+				function()
+					require("kulala.ui").show_next_tab()
+				end,
+				mode = { "n" },
+			},
+			["Show headers"] = {
+				"H",
+				function()
+					require("kulala.ui").show_headers()
+				end,
+			},
+			["Show body"] = {
+				"B",
+				function()
+					require("kulala.ui").show_body()
+				end,
+			},
+			["Show headers and body"] = {
+				"A",
+				function()
+					require("kulala.ui").show_headers_body()
+				end,
+			},
+			["Show verbose"] = {
+				"V",
+				function()
+					require("kulala.ui").show_verbose()
+				end,
+			},
+			["Show script output"] = {
+				"O",
+				function()
+					require("kulala.ui").show_script_output()
+				end,
+			},
+			["Show stats"] = {
+				"S",
+				function()
+					require("kulala.ui").show_stats()
+				end,
+			},
+			["Show report"] = {
+				"R",
+				function()
+					require("kulala.ui").show_report()
+				end,
+			},
+			["Show filter"] = {
+				"F",
+				function()
+					require("kulala.ui").toggle_filter()
+				end,
+			},
+			["Next response"] = {
+				"]",
+				function()
+					require("kulala.ui").show_next()
+				end,
+				prefix = false,
+			},
+			["Previous response"] = {
+				"[",
+				function()
+					require("kulala.ui").show_previous()
+				end,
+				prefix = false,
+			},
+			["Jump to response"] = false,
+			["Clear responses history"] = {
+				"X",
+				function()
+					require("kulala.ui").clear_responses_history()
+				end,
+			},
+			["Send WS message"] = {
+				"<S-CR>",
+				function()
+					require("kulala.ui.ws_input").on_send_keymap()
+				end,
+				mode = { "n", "v", "i" },
+				desc = "Open WS message input (body view) / send from input overlay",
+				prefix = false,
+			},
+			["Interrupt requests"] = {
+				"<C-c>",
+				function()
+					require("kulala.ui").interrupt_requests()
+				end,
+				desc = "also: CLose WS connection",
+				prefix = false,
+			},
+			["Show help"] = {
+				"?",
+				function()
+					require("kulala.ui").show_help()
+				end,
+				prefix = false,
+			},
+			["Show news"] = {
+				"g?",
+				function()
+					require("kulala.ui").show_news()
+				end,
+				prefix = false,
+			},
+			["Toggle split/float"] = {
+				"|",
+				function()
+					require("kulala.ui").toggle_display_mode()
+				end,
+				prefix = false,
+			},
+			["Close"] = {
+				"q",
+				function()
+					require("kulala.ui").close_kulala_buffer()
+				end,
+				prefix = false,
+			},
+		},
 	})
 end)
 
-Config.later(function()
-	vim.pack.add({
-		{ src = "https://www.github.com/folke/trouble.nvim" },
+later(function()
+	add({
+		{ src = gh("folke/trouble.nvim") },
 	})
 
 	require("trouble").setup({
@@ -56,9 +195,9 @@ Config.later(function()
 	})
 end)
 
-Config.now(function()
-	vim.pack.add({
-		{ src = "https://www.github.com/folke/snacks.nvim" },
+now(function()
+	add({
+		{ src = gh("folke/snacks.nvim") },
 	})
 
 	require("snacks").setup({
@@ -76,6 +215,9 @@ Config.now(function()
 			},
 		},
 		lazygit = { enabled = true },
+		bigfile = {
+			enabled = true,
+		},
 		statuscolumn = {
 			enabled = true,
 			left = { "mark", "sign" }, -- priority of signs on the left (high to low)

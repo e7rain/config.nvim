@@ -153,14 +153,6 @@ vim.keymap.set({ "n" }, "<Leader>aa", "<cmd>CodeCompanionChat Toggle<cr>", { nor
 
 nmap("dv", "<cmd>CodeDiff<cr>", "Diff toggle")
 
-
--- Kulala
-
-nmap_leader("rr", "<Cmd>lua require('kulala').run()<CR>", "Run request")
-nmap_leader("rc", "<Cmd>lua require('kulala').copy()<CR>", "Copy request to curl")
-nmap_leader("rp", "<Cmd>lua require('kulala').from_curl()<CR>", "Paste request from curl")
-nmap_leader("re", "<Cmd>lua require('kulala').set_selected_env()<CR>", "Selected env for request")
-
 -- Smart split
 
 vim.keymap.set({ "n", "t" }, "<c-left>", "<Cmd> lua require('smart-splits').resize_left()<CR>")

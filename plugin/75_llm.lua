@@ -50,6 +50,14 @@ now(function()
 	require("codecompanion").setup({
 		ignore_warnings = true,
 		mcp = require("custom.codecompanion.mcps"),
+		rules = {
+			my_project_rules = {
+				description = "Rule files for My Project",
+				files = {
+					".agents/**/*.md",
+				},
+			},
+		},
 		interactions = {
 			chat = {
 				adapter = {

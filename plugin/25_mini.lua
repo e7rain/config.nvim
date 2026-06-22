@@ -800,7 +800,7 @@ later(function()
 			choose_in_vsplit = "<C-s>",
 			mark = "<C-Space>",
 			paste = "<C-r>",
-			refine = "<M-Space>",
+			refine = "<M-S>",
 		},
 	})
 
@@ -964,3 +964,6 @@ end)
 -- - 'mini.doc' - needed only for plugin developers.
 -- - 'mini.fuzzy' - not really needed on a daily basis.
 -- - 'mini.test' - needed only for plugin developers.
+later(function()
+	require("mini.input").setup()
+end)
