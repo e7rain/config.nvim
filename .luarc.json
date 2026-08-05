@@ -1,5 +1,8 @@
 {
     "diagnostics.globals": [
         "require"
+    ],
+    "diagnostics.disable": [
+        "undefined-global"
     ]
 }

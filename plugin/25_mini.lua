@@ -396,6 +396,8 @@ later(function()
 			-- use tree-sitter. This example makes `aF`/`iF` mean around/inside function
 			-- definition (not call). See `:h MiniAi.gen_spec.treesitter()` for details.
 			f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
+			c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }),
+			o = ai.gen_spec.treesitter({ a = "@loop.outer", i = "@loop.inner" }),
 		},
 
 		-- 'mini.ai' by default mostly mimics built-in search behavior: first try

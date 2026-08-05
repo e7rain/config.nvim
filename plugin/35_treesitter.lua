@@ -80,7 +80,6 @@ now_if_args(function()
 		"sql",
 		"ssh_config",
 		"terraform",
-		"tmux",
 		"toml",
 		"tsx",
 		"typescript",
@@ -105,6 +104,10 @@ now_if_args(function()
 		end
 	end
 	local ts_start = function(ev)
+		if vim.api.nvim_buf_line_count(ev.buf) > 1024 * 1024 then
+			vim.notify("Buffer too large for tree-sitter: " .. ev.buf, vim.log.levels.WARN)
+			return
+		end
 		vim.treesitter.start(ev.buf)
 	end
 	Config.new_autocmd("FileType", filetypes, ts_start, "Start tree-sitter")

@@ -15,7 +15,7 @@ on_filetype("http", function()
 	require("kulala").setup({
 		ui = {
 			display_mode = "float",
-			winbar = false,
+			-- winbar = false,
 			max_response_size = 256000,
 			win_opts = {
 				wo = {
@@ -215,9 +215,6 @@ now(function()
 			},
 		},
 		lazygit = { enabled = true },
-		bigfile = {
-			enabled = true,
-		},
 		statuscolumn = {
 			enabled = true,
 			left = { "mark", "sign" }, -- priority of signs on the left (high to low)

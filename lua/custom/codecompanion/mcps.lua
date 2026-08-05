@@ -4,20 +4,6 @@ return {
 			cmd = { "uvx", "awslabs.aws-pricing-mcp-server@latest" },
 			env = {
 				FASTMCP_LOG_LEVEL = "ERROR",
-				AWS_PROFILE = "itglobers",
-				AWS_REGION = "us-east-1",
-			},
-		},
-		["aws-cost-explorer"] = {
-			cmd = { "uvx", "awslabs.cost-explorer-mcp-server@latest" },
-			env = {
-				FASTMCP_LOG_LEVEL = "ERROR",
-			},
-		},
-		["aws-iac"] = {
-			cmd = { "uvx", "awslabs.aws-iac-mcp-server@latest" },
-			env = {
-				FASTMCP_LOG_LEVEL = "ERROR",
 			},
 		},
 		["aws-billing-cost-management"] = {
@@ -36,12 +22,6 @@ return {
 		},
 		["vtex-developer"] = {
 			cmd = { "npx", "-y", "@vtex/developer-mcp" },
-		},
-		["sequential-thinking"] = {
-			cmd = { "npx", "-y", "@modelcontextprotocol/server-sequential-thinking" },
-		},
-		["tavily-mcp"] = {
-			cmd = { "npx", "-y", "tavily-mcp@latest" },
 		},
 	},
 	-- opts = {

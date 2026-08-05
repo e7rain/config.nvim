@@ -36,6 +36,7 @@ vim.o.swapfile = false
 vim.o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
 -- Enable all filetype plugins and syntax (if not enabled, for better startup)
+vim.o.synmaxcol = 3000 -- Don't syntax highlight long lines (for startup)
 vim.cmd('filetype plugin indent on')
 if vim.fn.exists('syntax_on') ~= 1 then vim.cmd('syntax enable') end
 
@@ -204,3 +205,12 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 Config.new_autocmd("FileType", close_with_q, function()
 	vim.keymap.set("n", "q", vim.cmd.close, { desc = "close the current buffer", buffer = true })
 end, "Close with 'q' in some filetypes")
+
+vim.filetype.add({
+	extension = {
+		puml = "plantuml",
+		plantuml = "plantuml",
+		pu = "plantuml",
+		wsd = "plantuml",
+	},
+})

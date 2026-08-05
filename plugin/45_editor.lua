@@ -29,7 +29,7 @@ later(function()
 	require("which-key").setup({
 		-- delay between pressing a key and opening which-key (milliseconds)
 		-- this setting is independent of vim.o.timeoutlen
-		-- preset = 'helix',
+		preset = "helix",
 		delay = 0,
 		icons = {
 			-- set icon mappings to true if you have a Nerd Font
@@ -91,11 +91,11 @@ now(function()
 	add({
 		{ src = gh("OXY2DEV/markview.nvim") },
 	})
-
 	require("markview").setup({
 		preview = {
 			filetypes = { "markdown", "codecompanion" },
 			ignore_buftypes = {},
+			icon_provider = "mini",
 			map_gx = false,
 		},
 	})

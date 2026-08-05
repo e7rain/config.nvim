@@ -202,4 +202,8 @@ nmap(       "[t", "<Cmd>lua require('neotest').jump.prev()<CR>"                 
 nmap(       "]t", "<Cmd>lua require('neotest').jump.next()<CR>"                  , "Jump next test")
 
 nmap_leader('qq', vim.diagnostic.setloclist, 'Open diagnostic [Q]uickfix list')
+
+-- toggles
+nmap_leader("us", "<Cmd>set spell!<CR>", "Toggle spell")
+
 -- stylua: ignore end

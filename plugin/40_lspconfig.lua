@@ -207,9 +207,9 @@ now_if_args(function()
 		},
 	})
 	require("roslyn").setup({
-		extensions = {
-			razor = { enabled = false },
-		},
+		-- extensions = {
+		-- 	razor = { enabled = false },
+		-- },
 	})
 
 	vim.api.nvim_create_autocmd("LspAttach", {
@@ -225,7 +225,7 @@ now_if_args(function()
 				vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
 			end
 
-			map("grn", require("custom.renamer").renamer, "[R]e[n]ame")
+			map("grn", vim.lsp.buf.rename, "[R]e[n]ame")
 			map("gra", vim.lsp.buf.code_action, "[G]oto Code [A]ction", { "n", "x" })
 			map("gri", "<Cmd>Pick lsp scope='implementation'<CR>", "[G]oto [I]mplementation")
 			map("grr", "<Cmd>Pick lsp scope='references'<CR>", "[G]oto [R]eferences")

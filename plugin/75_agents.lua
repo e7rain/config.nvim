@@ -51,8 +51,14 @@ now(function()
 		ignore_warnings = true,
 		mcp = require("custom.codecompanion.mcps"),
 		rules = {
-			my_project_rules = {
-				description = "Rule files for My Project",
+			vtex = {
+				description = "VTEX skilled rules",
+				files = {
+					"~/Workspace/rules/vtex/skills/**/*.md",
+				},
+			},
+			skills_for_my_project = {
+				description = "Skilled rules for my project",
 				files = {
 					".agents/**/*.md",
 				},
