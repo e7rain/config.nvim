@@ -5,7 +5,12 @@ now(function()
 	-- GitHub Copilot
 	add({
 		{ src = gh("zbirenbaum/copilot.lua") },
+		-- { src = gh("carlos-algms/agentic.nvim") },
 	})
+
+	-- require("agentic").setup({
+	-- 	provider = "copilot-acp",
+	-- })
 
 	require("copilot").setup({
 		suggestion = {

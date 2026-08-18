@@ -154,20 +154,3 @@ later(function()
 		log_level = "info",
 	})
 end)
-
-later(function()
-	add({ gh("hat0uma/csvview.nvim") })
-	require("csvview").setup({
-		view = {
-			display_mode = "border",
-		},
-		keymaps = {
-			textobject_field_inner = { "iw", mode = { "o", "x" } },
-			textobject_field_outer = { "aw", mode = { "o", "x" } },
-			jump_next_field_end = { "l", mode = { "n", "v" } },
-			jump_prev_field_end = { "h", mode = { "n", "v" } },
-			jump_next_row = { "j", mode = { "n", "v" } },
-			jump_prev_row = { "k", mode = { "n", "v" } },
-		},
-	})
-end)

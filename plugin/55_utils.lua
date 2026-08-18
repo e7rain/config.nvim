@@ -52,46 +52,16 @@ on_filetype("http", function()
 				end,
 				mode = { "n" },
 			},
-			["Show headers"] = {
-				"H",
-				function()
-					require("kulala.ui").show_headers()
-				end,
-			},
-			["Show body"] = {
-				"B",
-				function()
-					require("kulala.ui").show_body()
-				end,
-			},
-			["Show headers and body"] = {
-				"A",
-				function()
-					require("kulala.ui").show_headers_body()
-				end,
-			},
-			["Show verbose"] = {
-				"V",
-				function()
-					require("kulala.ui").show_verbose()
-				end,
-			},
-			["Show script output"] = {
-				"O",
-				function()
-					require("kulala.ui").show_script_output()
-				end,
-			},
+			["Show headers"] = false,
+			["Show body"] = false,
+			["Show headers and body"] = false,
+			["Show verbose"] = false,
+			["Show script output"] = false,
+			["Show report"] = false,
 			["Show stats"] = {
 				"S",
 				function()
 					require("kulala.ui").show_stats()
-				end,
-			},
-			["Show report"] = {
-				"R",
-				function()
-					require("kulala.ui").show_report()
 				end,
 			},
 			["Show filter"] = {
@@ -202,7 +172,7 @@ now(function()
 
 	require("snacks").setup({
 		scroll = {
-			enabled = true,
+			enabled = false,
 			animate = {
 				duration = { step = 15, total = 250 },
 				easing = "linear",

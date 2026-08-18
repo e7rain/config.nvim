@@ -573,7 +573,12 @@ end)
 -- - `:h MiniDiff-diff-summary` - available summary information
 -- - `:h MiniDiff.gen_source` - available built-in sources
 -- later(function()
--- 	require("mini.diff").setup()
+-- 	require("mini.diff").setup({
+-- 		view = {
+-- 			style = "sign",
+-- 			signs = { add = "+", change = "~", delete = "-" },
+-- 		},
+-- 	})
 -- end)
 
 -- Git integration for more straightforward Git actions based on Neovim's state.

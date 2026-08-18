@@ -1,35 +1,14 @@
--- ┌──────────────────────────┐
--- │ Built-in Neovim behavior │
--- └──────────────────────────┘
---
--- This file defines Neovim's built-in behavior. The goal is to improve overall
--- usability in a way that works best with MINI.
---
--- Here `vim.o.xxx = value` sets default value of option `xxx` to `value`.
--- See `:h 'xxx'` (replace `xxx` with actual option name).
---
--- Option values can be customized on a per buffer or window basis.
--- See 'after/ftplugin/' for common example.
---
--- Notes:
--- - Some options (like `:h 'exrc'`) need to be set before this file is sourced.
---   Set them directly at the bottom of the 'init.lua' file.
-
--- stylua: ignore start
--- The next part (until `-- stylua: ignore end`) is aligned manually for easier
--- reading. Consider preserving this or remove `-- stylua` lines to autoformat.
-
 -- General ====================================================================
-vim.g.mapleader = ' ' -- Use `<Space>` as <Leader> key
+vim.g.mapleader = " " -- Use `<Space>` as <Leader> key
 vim.g.maplocalleader = ","
 
-vim.o.mouse       = 'a'            -- Enable mouse
+vim.o.mouse = "a" -- Enable mouse
 
-vim.o.clipboard   = 'unnamedplus' -- Use system clipboard
+vim.o.clipboard = "unnamedplus" -- Use system clipboard
 
 -- vim.o.mousescroll = 'ver:25,hor:6' -- Customize mouse scroll
-vim.o.switchbuf   = 'usetab'       -- Use already opened buffers when switching
-vim.o.undofile    = true           -- Enable persistent undo
+vim.o.switchbuf = "usetab" -- Use already opened buffers when switching
+vim.o.undofile = true -- Enable persistent undo
 
 vim.o.swapfile = false
 
@@ -37,56 +16,58 @@ vim.o.shada = "'100,<50,s10,:1000,/100,@100,h" -- Limit ShaDa file (for startup)
 
 -- Enable all filetype plugins and syntax (if not enabled, for better startup)
 vim.o.synmaxcol = 3000 -- Don't syntax highlight long lines (for startup)
-vim.cmd('filetype plugin indent on')
-if vim.fn.exists('syntax_on') ~= 1 then vim.cmd('syntax enable') end
+vim.cmd("filetype plugin indent on")
+if vim.fn.exists("syntax_on") ~= 1 then
+	vim.cmd("syntax enable")
+end
 
 -- UI =========================================================================
-vim.o.breakindent    = true       -- Indent wrapped lines to match line start
-vim.o.breakindentopt = 'list:-1'  -- Add padding for lists (if 'wrap' is set)
-vim.o.colorcolumn    = '+1'       -- Draw column on the right of maximum width
-vim.o.cursorline     = true       -- Enable current line highlighting
-vim.o.linebreak      = true       -- Wrap lines at 'breakat' (if 'wrap' is set)
-vim.o.list           = true       -- Show helpful text indicators
-vim.o.number         = true       -- Show line numbers
-vim.o.pumborder      = 'single'   -- Use border in popup menu
-vim.o.pumheight      = 10         -- Make popup menu smaller
-vim.o.pummaxwidth    = 100        -- Make popup menu not too wide
-vim.o.ruler          = false      -- Don't show cursor coordinates
-vim.o.shortmess      = 'CFOSWaco' -- Disable some built-in completion messages
-vim.o.showmode       = false      -- Don't show mode in command line
-vim.o.signcolumn     = 'yes'      -- Always show signcolumn (less flicker)
-vim.o.splitbelow     = true       -- Horizontal splits will be below
-vim.o.splitkeep      = 'screen'   -- Reduce scroll during window split
-vim.o.splitright     = true       -- Vertical splits will be to the right
-vim.o.winborder      = 'single'   -- Use border in floating windows
-vim.o.wrap           = false      -- Don't visually wrap lines (toggle with \w)
+vim.o.breakindent = true -- Indent wrapped lines to match line start
+vim.o.breakindentopt = "list:-1" -- Add padding for lists (if 'wrap' is set)
+vim.o.colorcolumn = "+1" -- Draw column on the right of maximum width
+vim.o.cursorline = true -- Enable current line highlighting
+vim.o.linebreak = true -- Wrap lines at 'breakat' (if 'wrap' is set)
+vim.o.list = true -- Show helpful text indicators
+vim.o.number = true -- Show line numbers
+vim.o.pumborder = "single" -- Use border in popup menu
+vim.o.pumheight = 10 -- Make popup menu smaller
+vim.o.pummaxwidth = 100 -- Make popup menu not too wide
+vim.o.ruler = false -- Don't show cursor coordinates
+vim.o.shortmess = "CFOSWaco" -- Disable some built-in completion messages
+vim.o.showmode = false -- Don't show mode in command line
+vim.o.signcolumn = "yes" -- Always show signcolumn (less flicker)
+vim.o.splitbelow = true -- Horizontal splits will be below
+vim.o.splitkeep = "screen" -- Reduce scroll during window split
+vim.o.splitright = true -- Vertical splits will be to the right
+vim.o.winborder = "single" -- Use border in floating windows
+vim.o.wrap = false -- Don't visually wrap lines (toggle with \w)
 
-vim.o.cursorlineopt  = 'screenline,number' -- Show cursor line per screen line
+vim.o.cursorlineopt = "screenline,number" -- Show cursor line per screen line
 
 -- Special UI symbols. More is set via 'mini.basics' later.
-vim.opt.fillchars = 'eob: ,fold: ,foldopen:,foldsep: ,foldclose:,diff: '
-vim.opt.listchars = 'extends:…,nbsp:␣,precedes:…,tab:» ,trail:·,nbsp:␣'
+vim.opt.fillchars = "eob: ,fold: ,foldopen:,foldsep: ,foldclose:,diff:╱"
+vim.opt.listchars = "extends:…,nbsp:␣,precedes:…,tab:» ,trail:·,nbsp:␣"
 
 -- Folds (see `:h fold-commands`, `:h zM`, `:h zR`, `:h zA`, `:h zj`)
-vim.o.foldlevel   = 10       -- Fold nothing by default; set to 0 or 1 to fold
-vim.o.foldmethod  = 'indent' -- Fold based on indent level
-vim.o.foldnestmax = 10       -- Limit number of fold levels
-vim.o.foldtext    = ''       -- Show text under fold with its highlighting
+vim.o.foldlevel = 10 -- Fold nothing by default; set to 0 or 1 to fold
+vim.o.foldmethod = "indent" -- Fold based on indent level
+vim.o.foldnestmax = 10 -- Limit number of fold levels
+vim.o.foldtext = "" -- Show text under fold with its highlighting
 
-vim.o.autoindent    = true    -- Use auto indent
-vim.o.expandtab     = true    -- Convert tabs to spaces
-vim.o.formatoptions = 'rqnl1j'-- Improve comment editing
-vim.o.ignorecase    = true    -- Ignore case during search
-vim.o.incsearch     = true    -- Show search matches while typing
-vim.o.infercase     = true    -- Infer case in built-in completion
-vim.o.shiftwidth    = 2       -- Use this number of spaces for indentation
-vim.o.smartcase     = true    -- Respect case if search pattern has upper case
-vim.o.smartindent   = true    -- Make indenting smart
-vim.o.spelloptions  = 'camel' -- Treat camelCase word parts as separate words
-vim.o.tabstop       = 2       -- Show tab as this number of spaces
-vim.o.virtualedit   = 'block' -- Allow going past end of line in blockwise mode
+vim.o.autoindent = true -- Use auto indent
+vim.o.expandtab = true -- Convert tabs to spaces
+vim.o.formatoptions = "rqnl1j" -- Improve comment editing
+vim.o.ignorecase = true -- Ignore case during search
+vim.o.incsearch = true -- Show search matches while typing
+vim.o.infercase = true -- Infer case in built-in completion
+vim.o.shiftwidth = 2 -- Use this number of spaces for indentation
+vim.o.smartcase = true -- Respect case if search pattern has upper case
+vim.o.smartindent = true -- Make indenting smart
+vim.o.spelloptions = "camel" -- Treat camelCase word parts as separate words
+vim.o.tabstop = 2 -- Show tab as this number of spaces
+vim.o.virtualedit = "block" -- Allow going past end of line in blockwise mode
 
-vim.o.iskeyword = '@,48-57,_,192-255,-' -- Treat dash as `word` textobject part
+vim.o.iskeyword = "@,48-57,_,192-255,-" -- Treat dash as `word` textobject part
 
 -- Pattern for a start of numbered list (used in `gw`). This reads as
 -- "Start of list item is: at least one special character (digit, -, +, *)
@@ -101,30 +82,31 @@ vim.o.formatlistpat = [[^\s*[0-9\-\+\*]\+[\.\)]*\s\+]]
 -- Legacy config ===============================================================
 
 -- Keep signcolumn on by default
-vim.o.signcolumn = 'yes'
+vim.o.signcolumn = "yes"
 
 -- Spell checking
 vim.o.spell = false
-vim.o.spelllang = 'es,en_us'
-vim.o.spellsuggest = 'fast,5'
+vim.o.spelllang = "es,en_us"
+vim.o.spellsuggest = "fast,5"
 
 vim.o.relativenumber = true
 
 -- vim.opt.fillchars = 'eob: ,fold: ,foldopen:,foldsep: ,foldclose:,diff: '
 -- vim.opt.listchars = 'extends:…,nbsp:␣,precedes:…,tab:» ,trail:·,nbsp:␣'
 --
-vim.opt.foldcolumn = '0'
+vim.opt.foldcolumn = "0"
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
 vim.opt.foldnestmax = 4
-
 
 -- Autocommands ===============================================================
 
 -- Don't auto-wrap comments and don't insert comment leader after hitting 'o'.
 -- Do on `FileType` to always override these changes from filetype plugins.
-local f = function() vim.cmd('setlocal formatoptions-=c formatoptions-=o') end
-Config.new_autocmd('FileType', nil, f, "Proper 'formatoptions'")
+local f = function()
+	vim.cmd("setlocal formatoptions-=c formatoptions-=o")
+end
+Config.new_autocmd("FileType", nil, f, "Proper 'formatoptions'")
 
 -- There are other autocommands created by 'mini.basics'. See 'plugin/30_mini.lua'.
 
@@ -134,36 +116,37 @@ Config.new_autocmd('FileType', nil, f, "Proper 'formatoptions'")
 -- a more conservative display while still being useful.
 -- See `:h vim.diagnostic` and `:h vim.diagnostic.config()`.
 local diagnostic_opts = {
-  severity_sort = true,
-  float = { border = 'rounded', source = 'if_many' },
-  underline = { severity = { min = vim.diagnostic.severity.WARN } },
-  -- Show signs on top of any other sign, but only for warnings and errors
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = '󰅚 ',
-      [vim.diagnostic.severity.WARN] = '󰀪 ',
-      [vim.diagnostic.severity.INFO] = '󰋽 ',
-      [vim.diagnostic.severity.HINT] = '󰌶 ',
-    },
-  },
+	severity_sort = true,
+	float = { border = "rounded", source = "if_many" },
+	underline = { severity = { min = vim.diagnostic.severity.WARN } },
+	-- Show signs on top of any other sign, but only for warnings and errors
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = "󰅚 ",
+			[vim.diagnostic.severity.WARN] = "󰀪 ",
+			[vim.diagnostic.severity.INFO] = "󰋽 ",
+			[vim.diagnostic.severity.HINT] = "󰌶 ",
+		},
+	},
 
-  -- Show all diagnostics as underline (for their messages type `<Leader>ld`)
+	-- Show all diagnostics as underline (for their messages type `<Leader>ld`)
 
-  -- Show more details immediately for errors on the current line
-  virtual_lines = false,
-  virtual_text = {
-    current_line = true,
-    severity = { min = 'ERROR', max = 'ERROR' },
-  },
-  jump = { float = true },
+	-- Show more details immediately for errors on the current line
+	virtual_lines = false,
+	virtual_text = {
+		current_line = true,
+		severity = { min = "ERROR", max = "ERROR" },
+	},
+	jump = { float = true },
 
-  -- Don't update diagnostics when typing
-  update_in_insert = false,
-
+	-- Don't update diagnostics when typing
+	update_in_insert = false,
 }
 
 -- Use `later()` to avoid sourcing `vim.diagnostic` on startup
-Config.later(function() vim.diagnostic.config(diagnostic_opts) end)
+Config.later(function()
+	vim.diagnostic.config(diagnostic_opts)
+end)
 -- stylua: ignore end
 --
 

@@ -5,15 +5,7 @@ local later, gh = Config.now, Config.gh
 later(function()
 	add({
 		{ src = gh("tpope/vim-fugitive") },
-		{ src = gh("barrettruth/diffs.nvim") },
 	})
-
-	vim.g.diffs = {
-		integrations = {
-			fugitive = true,
-			gitsigns = true,
-		},
-	}
 end)
 
 -- Code diffing and git integration plugins

@@ -303,7 +303,7 @@ now_if_args(function()
 		"html",
 		"cssls",
 		"roslyn",
-		-- "phpactor",
+		"phpactor",
 	})
 end)
 
@@ -322,20 +322,13 @@ later(function()
 	-- - `:h Conform`
 	-- - `:h conform-options`
 	-- - `:h conform-formatters`
+	-- local util = require("conform.util")
 	require("conform").setup({
-		notify_on_error = false,
-		format_on_save = function(bufnr)
-			-- Disable "format_on_save lsp_fallback" for languages that don't
-			-- have a well standardized coding style. You can add additional
-			-- languages here or re-enable it for the disabled ones.
-			if vim.g.disable_autoformat then
-				return nil
-			else
-				return {
-					timeout_ms = 5000,
-					lsp_format = "fallback",
-				}
-			end
+		format_on_save = function(_)
+			return {
+				timeout_ms = 5000,
+				lsp_format = "fallback",
+			}
 		end,
 		formatters_by_ft = {
 			go = { "goimports", "gofmt", lsp_format = "last" },
@@ -352,6 +345,7 @@ later(function()
 			cs = { "csharpier" },
 			sql = { "sqlformat" },
 			xml = { "xmlformat" },
+			php = { "php_cs_fixer" },
 		},
 		formatters = {
 			csharpier = {
