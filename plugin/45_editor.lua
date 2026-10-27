@@ -94,7 +94,7 @@ now(function()
 	require("markview").setup({
 		preview = {
 			filetypes = { "markdown", "codecompanion" },
-			ignore_buftypes = {},
+			ignore_buftypes = { "nofile" }, -- Disable for vim.lsp.buf.hover and vim.lsp.buf.signature_help
 			icon_provider = "mini",
 			map_gx = false,
 		},
@@ -112,7 +112,7 @@ Config.on_event("BufReadPre", function()
 			xterm = true,
 			-- virtualtext_inline = true,
 			mode = "virtualtext",
-			tailwind = true,
+			-- tailwind = true,
 		},
 	})
 end)
@@ -122,35 +122,18 @@ end)
 later(function()
 	add({
 		{ src = gh("mrjones2014/smart-splits.nvim") },
+		{ src = gh("smart-splits-nvim/backend-tmux") },
 	})
 
 	require("smart-splits").setup({
-		ignored_buftypes = {
-			"nofile",
-			"prompt",
+		mux = {
+			warn_if_unusable = true,
+			backend = "smart-splits-backend-tmux",
 		},
-		ignored_filetypes = { "NvimTree" },
-		default_amount = 3,
-		at_edge = "wrap",
-		float_win_behavior = "previous",
-		move_cursor_same_row = false,
-		cursor_follows_swapped_bufs = false,
-		resize_mode = {
-			quit_key = "<ESC>",
-			resize_keys = { "h", "j", "k", "l" },
-			silent = false,
-			hooks = {
-				on_enter = nil,
-				on_leave = nil,
-			},
+		move = {
+			float = "mux",
+			same_row = true,
+			at_edge = "split",
 		},
-		ignored_events = {
-			"BufEnter",
-			"WinEnter",
-		},
-		multiplexer_integration = "tmux",
-		disable_multiplexer_nav_when_zoomed = true,
-		kitty_password = nil,
-		log_level = "info",
 	})
 end)

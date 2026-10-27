@@ -23,6 +23,21 @@ return {
 		["vtex-developer"] = {
 			cmd = { "npx", "-y", "@vtex/developer-mcp" },
 		},
+		["shopify-dev-mcp"] = {
+			cmd = { "npx", "-y", "@shopify/dev-mcp@latest" },
+		},
+		["azure"] = {
+			cmd = {
+				"npx",
+				"-y",
+				"@azure/mcp@latest",
+				"server",
+				"start",
+			},
+			["tools"] = {
+				"*",
+			},
+		},
 	},
 	-- opts = {
 	-- 	default_servers = { "sequential-thinking" },

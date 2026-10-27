@@ -48,32 +48,18 @@ now(function()
 		{ src = gh("j-hui/fidget.nvim") },
 		{
 			src = gh("olimorris/codecompanion.nvim"),
-			version = vim.version.range("^19.0.0"),
+			version = vim.version.range("^20.0.0"),
 		},
 	})
 
 	require("codecompanion").setup({
 		ignore_warnings = true,
 		mcp = require("custom.codecompanion.mcps"),
-		rules = {
-			vtex = {
-				description = "VTEX skilled rules",
-				files = {
-					"~/Workspace/rules/vtex/skills/**/*.md",
-				},
-			},
-			skills_for_my_project = {
-				description = "Skilled rules for my project",
-				files = {
-					".agents/**/*.md",
-				},
-			},
-		},
 		interactions = {
 			chat = {
 				adapter = {
-					name = "deepseek",
-					model = "deepseek-v4-flash",
+					name = "copilot",
+					model = "auto",
 				},
 				opts = {
 					completion_provider = "blink",

@@ -1,7 +1,7 @@
 local add = vim.pack.add
-local gh, now = Config.gh, Config.now
+local gh, on_filetype = Config.gh, Config.on_filetype
 
-now(function()
+on_filetype("puml", function()
 	add({
 		{ src = gh("aklt/plantuml-syntax") },
 		{ src = gh("charlesnicholson/plantuml.nvim") },

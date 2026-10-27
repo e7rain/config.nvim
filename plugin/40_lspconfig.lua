@@ -316,6 +316,22 @@ end)
 -- The 'stevearc/conform.nvim' plugin is a good and maintained solution for easier
 -- formatting setup.
 later(function()
+	-- Disable autoformat-on-save by setting `vim.g.disable_autoformat = true` in your config.
+	vim.g.disable_autoformat = false
+
+	-- Toggle autoformat-on-save with `:FormatToggle`. It is enabled by default.
+	vim.api.nvim_create_user_command("FormatToggle", function()
+		if vim.g.disable_autoformat then
+			vim.g.disable_autoformat = false
+			vim.notify("Autoformat enabled")
+		else
+			vim.g.disable_autoformat = true
+			vim.notify("Autoformat disabled")
+		end
+	end, {
+		desc = "Toggle autoformat-on-save",
+	})
+
 	add({ gh("stevearc/conform.nvim") })
 
 	-- See also:
@@ -324,7 +340,10 @@ later(function()
 	-- - `:h conform-formatters`
 	-- local util = require("conform.util")
 	require("conform").setup({
-		format_on_save = function(_)
+		format_on_save = function(bufnr)
+			if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+				return
+			end
 			return {
 				timeout_ms = 5000,
 				lsp_format = "fallback",
@@ -346,6 +365,7 @@ later(function()
 			sql = { "sqlformat" },
 			xml = { "xmlformat" },
 			php = { "php_cs_fixer" },
+			hurl = { "hurlfmt" },
 		},
 		formatters = {
 			csharpier = {

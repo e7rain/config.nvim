@@ -7,12 +7,46 @@ vim.filetype.add({
 local later, now, gh, on_filetype = Config.later, Config.now, Config.gh, Config.on_filetype
 local add = vim.pack.add
 
+on_filetype("hurl", function()
+	add({
+		{ src = gh("MunifTanjim/nui.nvim") },
+		{ src = gh("nvim-lua/plenary.nvim") },
+		{ src = gh("jellydn/hurl.nvim") },
+	})
+
+	require("hurl").setup({})
+end)
+
 on_filetype("http", function()
 	add({
 		{ src = gh("mistweaverco/kulala.nvim") },
 	})
 
 	require("kulala").setup({
+		kulala_core = {
+			-- Optional path to the kulala-core executable
+			-- (https://github.com/dont-be-evil-company/kulala-core).
+			-- When set, this path is used exclusively.
+			-- When nil (default), auto-download kulala-core from
+			-- https://core.kulala.app for the user's OS and architecture.
+			-- Set KULALA_CORE_LICENSE_TOKEN to skip the license prompt on first use.
+			-- path = "/home/ender/.local/share/nvim/kulala.nvim/bin/kulala-core",
+			-- Subprocess timeout (ms) for kulala-core.
+			-- Default is 60000 (1 minute).
+			-- 0 disables the vim.system timeout.
+			timeout = 60000,
+			-- Optional override for kulala-core persistence
+			-- (cookies, OAuth, prompts).
+			-- Default matches kulala-core CLI:
+			-- - Linux: ~/.local/share/kulala-core
+			--   or $XDG_DATA_HOME/kulala-core
+			-- - macOS: ~/Library/Application
+			--   or Support/kulala-core
+			-- - Windows: %APPDATA%\kulala-core
+			data_dir = nil,
+			download_url = nil,
+			download_tool = "curl",
+		},
 		ui = {
 			display_mode = "float",
 			-- winbar = false,
@@ -171,19 +205,6 @@ now(function()
 	})
 
 	require("snacks").setup({
-		scroll = {
-			enabled = false,
-			animate = {
-				duration = { step = 15, total = 250 },
-				easing = "linear",
-			},
-			-- faster animation when repeating scroll after delay
-			animate_repeat = {
-				delay = 100, -- delay in ms before using the repeat animation
-				duration = { step = 5, total = 50 },
-				easing = "linear",
-			},
-		},
 		lazygit = { enabled = true },
 		statuscolumn = {
 			enabled = true,
@@ -194,7 +215,6 @@ now(function()
 				git_hl = true, -- use Git Signs hl for fold icons
 			},
 			git = {
-				-- patterns to match Git signs
 				patterns = { "GitSign", "MiniDiffSign" },
 			},
 			refresh = 50, -- refresh at most every 50ms

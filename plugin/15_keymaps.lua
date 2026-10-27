@@ -63,7 +63,7 @@ nmap('-', explorer_open, 'Directory')
 local pick_added_hunks_buf = '<Cmd>Pick git_hunks path="%" scope="staged"<CR>'
 local pick_workspace_symbols_live = '<Cmd>Pick lsp scope="workspace_symbol_live"<CR>'
 
-local PickBuffers = function(opts)
+local PickBuffers = function()
   local wipeout_cur = function()
     vim.api.nvim_buf_delete(MiniPick.get_picker_matches().current.bufnr, {})
   end
@@ -88,6 +88,9 @@ nmap_leader('fh', '<Cmd>Pick help<CR>',                         'Help tags')
 nmap_leader('fH', '<Cmd>Pick hl_groups<CR>',                    'Highlight groups')
 nmap_leader('fl', '<Cmd>Pick buf_lines scope="all"<CR>',        'Lines (all)')
 nmap_leader('fL', '<Cmd>Pick buf_lines scope="current"<CR>',    'Lines (buf)')
+nmap_leader('fn', function ()
+  MiniNotify.show_history()
+end,                    'Notifications')
 nmap_leader('fm', '<Cmd>Pick git_hunks<CR>',                    'Modified hunks (all)')
 nmap_leader('fM', '<Cmd>Pick git_hunks path="%"<CR>',           'Modified hunks (buf)')
 nmap_leader('fr', '<Cmd>Pick resume<CR>',                       'Resume')
@@ -203,7 +206,9 @@ nmap(       "]t", "<Cmd>lua require('neotest').jump.next()<CR>"                 
 
 nmap_leader('qq', vim.diagnostic.setloclist, 'Open diagnostic [Q]uickfix list')
 
+
 -- toggles
 nmap_leader("us", "<Cmd>set spell!<CR>", "Toggle spell")
+nmap_leader("uf", "<Cmd>FormatToggle<CR>", "Toggle format")
 
 -- stylua: ignore end

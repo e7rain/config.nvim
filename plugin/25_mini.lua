@@ -571,7 +571,25 @@ end)
 -- See also:
 -- - `:h MiniDiff-overview` - overview of how module works
 -- - `:h MiniDiff-diff-summary` - available summary information
--- - `:h MiniDiff.gen_source` - available built-in sources
+-- - `:h MiniDiff.gen_source` - availabl ae built-in sources
+
+-- later(function()
+-- 	local statuscolumn = require("mini.statuscolumn")
+-- 	local spec = {
+-- 		{ fold = "%C", lnum = "%l", sign = " %s" }, -- Default sections
+-- 		-- Prefer visible separator with a more efficient order to use
+-- 		-- usually present whitespace to the right of signs
+-- 		{ format = "s=l=f", sep = " " },
+-- 		-- Use custom symbol for virtual lines
+-- 		{ ltype = "virt", lnum = "•" },
+-- 		-- Use custom symbol for wrapped lines
+-- 		{ ltype = "wrap", lnum = "↳" },
+-- 		-- Hide separator to better indicate inactive windows
+-- 		{ win = "inactive", sep = " " },
+-- 	}
+-- 	statuscolumn.setup({ content = statuscolumn.gen_content.main(spec) })
+-- end)
+--
 -- later(function()
 -- 	require("mini.diff").setup({
 -- 		view = {
@@ -805,6 +823,7 @@ later(function()
 			choose_in_split = "<C-x>",
 			choose_in_tabpage = "<C-t>",
 			choose_in_vsplit = "<C-s>",
+			choose_marked = "<C-CR>",
 			mark = "<C-Space>",
 			paste = "<C-r>",
 			refine = "<M-S>",

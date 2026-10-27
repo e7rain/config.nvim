@@ -7,9 +7,9 @@ Config.later(function()
 		{ src = gh("igorlfs/nvim-dap-view"), version = vim.version.range("1.*") },
 	})
 
-	require("dap-go").setup({})
+	require("dap-go").setup()
 	require("dap-view").setup({
-		switchbuf = "useopen,newtab",
+		switchbuf = "usetab,uselast",
 		winbar = {
 			show = true,
 			controls = {
