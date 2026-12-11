@@ -1,6 +1,6 @@
 local add = vim.pack.add
-local now, now_if_args, later, on_filetype, on_packchanged, gh =
-	Config.now, Config.now_if_args, Config.later, Config.on_filetype, Config.on_packchanged, Config.gh
+local now_if_args, later, on_filetype, on_packchanged, gh =
+	Config.now_if_args, Config.later, Config.on_filetype, Config.on_packchanged, Config.gh
 
 on_filetype("lua", function()
 	add({ { src = gh("folke/lazydev.nvim") } })
@@ -297,8 +297,8 @@ now_if_args(function()
 		"eslint",
 		"clangd",
 		"pyrefly",
-		-- "tailwindcss",
-		-- "emmet-language-server",
+		"tailwindcss",
+		"emmet-language-server",
 		"graphql",
 		"html",
 		"cssls",
@@ -366,6 +366,7 @@ later(function()
 			xml = { "xmlformat" },
 			php = { "php_cs_fixer" },
 			hurl = { "hurlfmt" },
+			-- http = { "kulala-fmt" },
 		},
 		formatters = {
 			csharpier = {

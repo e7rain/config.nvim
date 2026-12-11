@@ -23,33 +23,8 @@ on_filetype("http", function()
 	})
 
 	require("kulala").setup({
-		kulala_core = {
-			-- Optional path to the kulala-core executable
-			-- (https://github.com/dont-be-evil-company/kulala-core).
-			-- When set, this path is used exclusively.
-			-- When nil (default), auto-download kulala-core from
-			-- https://core.kulala.app for the user's OS and architecture.
-			-- Set KULALA_CORE_LICENSE_TOKEN to skip the license prompt on first use.
-			-- path = "/home/ender/.local/share/nvim/kulala.nvim/bin/kulala-core",
-			-- Subprocess timeout (ms) for kulala-core.
-			-- Default is 60000 (1 minute).
-			-- 0 disables the vim.system timeout.
-			timeout = 60000,
-			-- Optional override for kulala-core persistence
-			-- (cookies, OAuth, prompts).
-			-- Default matches kulala-core CLI:
-			-- - Linux: ~/.local/share/kulala-core
-			--   or $XDG_DATA_HOME/kulala-core
-			-- - macOS: ~/Library/Application
-			--   or Support/kulala-core
-			-- - Windows: %APPDATA%\kulala-core
-			data_dir = nil,
-			download_url = nil,
-			download_tool = "curl",
-		},
 		ui = {
 			display_mode = "float",
-			-- winbar = false,
 			max_response_size = 256000,
 			win_opts = {
 				wo = {

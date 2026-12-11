@@ -48,6 +48,6 @@ now(function()
 	-- vim.o.background = "light"
 	-- vim.cmd.colorscheme("minisummer")
 
-	vim.o.background = "dark"
-	vim.cmd.colorscheme("github_dark_default")
+	vim.o.background = "light"
+	vim.cmd.colorscheme("token-flint")
 end)

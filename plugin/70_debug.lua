@@ -19,14 +19,8 @@ Config.later(function()
 		virtual_text = {
 			enabled = true,
 		},
-		auto_toggle = true,
+		auto_toggle = false,
 	})
-
-	vim.fn.sign_define("DapStopped", { text = "󱜯", texthl = "Error" })
-	vim.fn.sign_define("DapBreakpoint", { text = "󰓹", texthl = "Info" })
-	vim.fn.sign_define("DapBreakpointRejected", { text = "󱈠", texthl = "DapBreakpointCondition" })
-	vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DapBreakpointCondition" })
-	vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DapLogPoint" })
 
 	local dap, dap_view = require("dap"), require("dap-view")
 	-- dap.listeners.before.attach['dap-view-config'] = function()

@@ -1,5 +1,19 @@
 return {
 	servers = {
+		["aws-mcp"] = {
+			["cmd"] = {
+				"uvx",
+				"--python",
+				"3.13",
+				"--override",
+				"/home/ender/.config/uv/mcp-proxy-overrides.txt",
+				"mcp-proxy-for-aws-cli@latest",
+				"https://aws-mcp.us-east-1.api.aws/mcp",
+			},
+			["env"] = {
+				AWS_MCP_PROXY_PROFILES = "itglobers cbt integrations",
+			},
+		},
 		["aws-pricing"] = {
 			cmd = { "uvx", "awslabs.aws-pricing-mcp-server@latest" },
 			env = {

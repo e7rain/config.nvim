@@ -50,6 +50,8 @@ local explorer_open = function()
   MiniFiles.reveal_cwd()
 end
 
+local utils = require('custom.utils')
+
 nmap('-', explorer_open, 'Directory')
 
 -- f is for 'Fuzzy Find'. Common usage:
@@ -97,6 +99,14 @@ nmap_leader('fr', '<Cmd>Pick resume<CR>',                       'Resume')
 nmap_leader('fR', '<Cmd>Pick lsp scope="references"<CR>',       'References (LSP)')
 nmap_leader('fs', pick_workspace_symbols_live,                  'Symbols workspace (live)')
 nmap_leader('fS', '<Cmd>Pick lsp scope="document_symbol"<CR>',  'Symbols document')
+
+nmap_leader('ba', utils.bufdelete_all, "Delete All" )
+nmap_leader('bd', utils.bufdelete_cur, "Delete" )
+nmap_leader('bh', utils.bufdelete_left, "Delete Left" )
+nmap_leader('bl', utils.bufdelete_right, "Delete Right" )
+nmap_leader('bo', utils.bufdelete_others, "Delete Others" )
+nmap_leader('bw', utils.bufwipeout_cur, "Wipeout" )
+nmap_leader('bb', PickBuffers,                      'Buffers')
 
 -- g is for 'Git'. Common usage:
 -- - `<Leader>gs` - show information at cursor
@@ -152,10 +162,6 @@ vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" }
 vim.keymap.set({ "n", "v" }, "<Leader>ap", "<cmd>CodeCompanionActions<cr>", { noremap = true, silent = true })
 vim.keymap.set({ "n" }, "<Leader>aa", "<cmd>CodeCompanionChat Toggle<cr>", { noremap = true, silent = true })
 
--- Codediff
-
-nmap("dv", "<cmd>CodeDiff<cr>", "Diff toggle")
-
 -- Smart split
 
 vim.keymap.set({ "n", "t" }, "<c-left>", "<Cmd> lua require('smart-splits').resize_left()<CR>")
@@ -204,11 +210,12 @@ nmap_leader("tP", "<Cmd>lua require('neotest').output_panel.toggle()<CR>"       
 nmap(       "[t", "<Cmd>lua require('neotest').jump.prev()<CR>"                  , "Jump prev test")
 nmap(       "]t", "<Cmd>lua require('neotest').jump.next()<CR>"                  , "Jump next test")
 
-nmap_leader('qq', vim.diagnostic.setloclist, 'Open diagnostic [Q]uickfix list')
+nmap_leader('q', vim.diagnostic.setloclist, 'Open diagnostic [Q]uickfix list')
 
 
 -- toggles
-nmap_leader("us", "<Cmd>set spell!<CR>", "Toggle spell")
-nmap_leader("uf", "<Cmd>FormatToggle<CR>", "Toggle format")
+nmap_leader("us", "<Cmd>set spell!<CR>", "Toggle spell check")
+nmap_leader("uf", "<Cmd>FormatToggle<CR>", "Toggle format document on save")
+nmap_leader("uc", utils.colorscheme_toggle, "Toggle color background")
 
 -- stylua: ignore end

@@ -132,8 +132,8 @@ later(function()
 		},
 		move = {
 			float = "mux",
-			same_row = true,
-			at_edge = "split",
+			same_row = false,
+			at_edge = "wrap",
 		},
 	})
 end)

@@ -28,8 +28,8 @@ later(function()
 	require("neotest").setup({
 		floating = {
 			-- border = 'solid',
-			max_height = 0.6,
-			max_width = 0.6,
+			max_height = 0.7,
+			max_width = 0.7,
 			options = {},
 		},
 

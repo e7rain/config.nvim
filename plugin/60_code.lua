@@ -11,12 +11,12 @@ on_event("BufRead~package.json", function()
 	})
 
 	require("package-info").setup({
-		autostart = false,
+		-- autostart = false,
 		package_manager = "pnpm",
 	})
 
-	nmap("<leader>nt", "<cmd>lua require('package-info').toggle()<cr>", "Toggle package info")
-	nmap("<leader>ni", "<cmd>lua require('package-info').install()<cr>", "Install package")
-	nmap("<leader>nd", "<cmd>lua require('package-info').delete()<cr>", "Delete package")
-	nmap("<leader>np", "<cmd>lua require('package-info').change_version()<cr>", "Change package version")
+	-- nmap("<leader>nt", "<cmd>lua require('package-info').toggle()<cr>", "Toggle package info")
+	-- nmap("<leader>ni", "<cmd>lua require('package-info').install()<cr>", "Install package")
+	-- nmap("<leader>nd", "<cmd>lua require('package-info').delete()<cr>", "Delete package")
+	-- nmap("<leader>np", "<cmd>lua require('package-info').change_version()<cr>", "Change package version")
 end)

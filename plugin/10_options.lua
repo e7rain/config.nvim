@@ -137,8 +137,6 @@ local diagnostic_opts = {
 		current_line = true,
 		severity = { min = "ERROR", max = "ERROR" },
 	},
-	jump = { float = true },
-
 	-- Don't update diagnostics when typing
 	update_in_insert = false,
 }

@@ -54,6 +54,16 @@ now(function()
 
 	require("codecompanion").setup({
 		ignore_warnings = true,
+		skills = {
+			["VTEX IO"] = {
+				description = "VTEX IO services and development",
+				skills = {
+					"vtex-io-service-runtime",
+					"vtex-io-http-routes",
+					"vtex-io-graphql",
+				},
+			},
+		},
 		mcp = require("custom.codecompanion.mcps"),
 		interactions = {
 			chat = {
@@ -90,6 +100,32 @@ now(function()
 		},
 		opts = {
 			language = "Español",
+		},
+		adapters = {
+			http = {
+				subq = function()
+					return require("codecompanion.adapters").extend("openai", {
+						name = "subq",
+						formatted_name = "SubQ Savant",
+						url = "https://api.subq.ai/v1/responses",
+						env = {
+							api_key = "SUBQ_API_KEY",
+						},
+						schema = {
+							model = {
+								default = "subq-savant-1.4",
+								choices = {
+									["subq-savant-1.4"] = {
+										formatted_name = "SubQ Savant",
+										meta = { context_window = 1048576 },
+										opts = { can_reason = true, can_use_tools = true },
+									},
+								},
+							},
+						},
+					})
+				end,
+			},
 		},
 	})
 

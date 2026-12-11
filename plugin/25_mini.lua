@@ -58,12 +58,16 @@ local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 now(function()
 	require("mini.basics").setup({
 		-- Manage options in 'plugin/10_options.lua' for didactic purposes
-		options = { basic = false },
+		options = { basic = true, extra_ui = true, win_borders = "single" },
 		mappings = {
+			basic = true,
 			-- Create `<C-hjkl>` mappings for window navigation
 			windows = true,
 			-- Create `<M-hjkl>` mappings for navigation in Insert and Command modes
 			move_with_alt = true,
+
+			-- Make */# not move cursor and better integrated n/N
+			search = true,
 		},
 	})
 end)
@@ -123,9 +127,9 @@ end)
 -- See also:
 -- - `:h MiniStarter-example-config` - non-default config examples
 -- - `:h MiniStarter-lifecycle` - how to work with Starter buffer
--- now(function()
--- 	require("mini.starter").setup()
--- end)
+now(function()
+	require("mini.starter").setup()
+end)
 
 -- Statusline. Sets `:h 'statusline'` to show more info in a line below window.
 -- Example usage:
@@ -162,7 +166,18 @@ end)
 -- Tabline. Sets `:h 'tabline'` to show all listed buffers in a line at the top.
 -- Buffers are ordered as they were created. Navigate with `[b` and `]b`.
 -- now(function()
--- 	require("mini.tabline").setup()
+-- 	require("mini.tabline").setup({
+--
+-- 		show_icons = false,
+--
+-- 		-- Function which formats the tab label
+-- 		-- By default surrounds with space and possibly prepends with icon
+-- 		format = nil,
+--
+-- 		-- Where to show tabpage section in case of multiple vim tabpages.
+-- 		-- One of 'left', 'right', 'none'.
+-- 		tabpage_section = "right",
+-- 	})
 -- end)
 
 -- Step one or two ============================================================
@@ -573,21 +588,8 @@ end)
 -- - `:h MiniDiff-diff-summary` - available summary information
 -- - `:h MiniDiff.gen_source` - availabl ae built-in sources
 
--- later(function()
--- 	local statuscolumn = require("mini.statuscolumn")
--- 	local spec = {
--- 		{ fold = "%C", lnum = "%l", sign = " %s" }, -- Default sections
--- 		-- Prefer visible separator with a more efficient order to use
--- 		-- usually present whitespace to the right of signs
--- 		{ format = "s=l=f", sep = " " },
--- 		-- Use custom symbol for virtual lines
--- 		{ ltype = "virt", lnum = "•" },
--- 		-- Use custom symbol for wrapped lines
--- 		{ ltype = "wrap", lnum = "↳" },
--- 		-- Hide separator to better indicate inactive windows
--- 		{ win = "inactive", sep = " " },
--- 	}
--- 	statuscolumn.setup({ content = statuscolumn.gen_content.main(spec) })
+-- now(function()
+-- require("mini.statuscolumn").setup()
 -- end)
 --
 -- later(function()
